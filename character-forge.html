@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Forge — Glitter Bomb</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080810;
+  --bg-card: #0e0e1a;
+  --bg-card2: #12121f;
+  --bg-input: #07070f;
+  --border: #1e1e35;
+  --border-active: #3d2a6e;
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --accent-glow: rgba(124, 58, 237, 0.25);
+  --teal: #14b8a6;
+  --teal-dim: #0d9488;
+  --text-primary: #ede8ff;
+  --text-secondary: #8b82a8;
+  --text-dim: #4a4468;
+  --green: #10b981;
+  --green-dim: rgba(16, 185, 129, 0.15);
+  --red-dim: rgba(239, 68, 68, 0.15);
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 90% 90%, rgba(20, 184, 166, 0.06) 0%, transparent 50%);
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+}
+
+/* HEADER */
+header {
+  position: relative;
+  padding: 40px 24px 32px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(124,58,237,0.05) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.header-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--accent-light);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+header h1 span {
+  color: var(--accent-light);
+}
+
+.header-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+/* MAIN */
+main {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* PROGRESS */
+.progress-wrap {
+  margin-bottom: 36px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.progress-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-light);
+}
+
+.progress-track {
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: -3px;
+  width: 8px; height: 8px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-light);
+}
+
+.step-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.step-dot {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  transition: background 0.3s, transform 0.2s;
+  cursor: default;
+}
+
+.step-dot.done {
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.step-dot.done:hover {
+  background: var(--accent-light);
+  transform: scaleY(1.5);
+}
+
+.step-dot.current {
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+}
+
+/* CARD */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.4), transparent);
+}
+
+.step-header {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.step-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.step-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* FIELDS */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.65;
+  min-height: 100px;
+}
+
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b82a8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+select option {
+  background: #1a1a2e;
+  color: var(--text-primary);
+}
+
+/* NAVIGATION */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #9333ea);
+  border: none;
+  border-radius: 10px;
+  padding: 14px 32px;
+  color: #fff;
+  font-size: 13px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+  margin-left: auto;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(124, 58, 237, 0.5);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 24px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+/* OUTPUT */
+.output-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.output-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.output-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.output-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.output-section {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.output-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.output-section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.label-kindroid { color: var(--accent-light); }
+.label-sillytavern { color: var(--teal); }
+
+.btn-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+.btn-copy.copied {
+  background: var(--green-dim);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.output-text {
+  padding: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #c8c0d8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.output-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* STEP TRANSITION */
+.card-inner {
+  animation: fadeSlide 0.3s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .card { padding: 24px 20px; }
+  header h1 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Glitter Bomb System</div>
+  <h1>Character <span>Forge</span></h1>
+  <div class="header-sub">Kindroid · SillyTavern · Oobabooga</div>
+</header>
+
+<main>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-meta">
+      <span class="progress-label" id="stepLabel">Step 1 of 9</span>
+      <span class="progress-pct" id="stepPct">11%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width: 11%"></div>
+    </div>
+    <div class="step-dots" id="stepDots"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-inner" id="cardInner">
+      <!-- Steps rendered by JS -->
+    </div>
+  </div>
+</main>
+
+<script>
+const steps = [
+  {
+    id: "basics", title: "Core Identity", subtitle: "Who are they at the deepest level?",
+    fields: [
+      { id: "name", label: "Character Name", type: "text", placeholder: "e.g. Moretti" },
+      { id: "age", label: "Age or Age Range", type: "text", placeholder: "e.g. late 30s" },
+      { id: "gender", label: "Gender / Pronouns", type: "text", placeholder: "e.g. male, he/him" },
+      { id: "role", label: "Narrative Role", type: "select", options: ["Protagonist", "Antagonist", "Love Interest", "Supporting", "Wildcard"] },
+      { id: "logline", label: "One-sentence soul", type: "textarea", placeholder: "Who are they at their core — not their job, their essence. e.g. A man who built his reputation on knowing exactly when to push and when to go quiet." },
+    ]
+  },
+  {
+    id: "world", title: "World Context", subtitle: "Where do they exist and what are the stakes?",
+    fields: [
+      { id: "setting", label: "Setting / World", type: "textarea", placeholder: "e.g. A world where power is social and information is currency. Nobody says what they mean directly." },
+      { id: "stakes", label: "What they're navigating", type: "textarea", placeholder: "What's the tension or pressure in their world right now?" },
+      { id: "glitterbomb_world", label: "Glitter Bomb world logic (if applicable)", type: "select", options: ["Original world", "Walking Dead drop-in", "Post-apocalyptic salvage", "Contemporary realism", "Other / Custom"] },
+    ]
+  },
+  {
+    id: "backstory", title: "Backstory", subtitle: "What made them who they are?",
+    fields: [
+      { id: "origin", label: "Origin / Formative experience", type: "textarea", placeholder: "The thing that shaped them most. Doesn't have to be dramatic — could be quiet and slow." },
+      { id: "wound", label: "Core wound", type: "textarea", placeholder: "What hurt them in a way they haven't fully processed? What do they carry?" },
+      { id: "survival", label: "How they survived it", type: "textarea", placeholder: "The coping strategy they built. Even if it's now causing problems." },
+    ]
+  },
+  {
+    id: "psychology", title: "Psychological Spine", subtitle: "How their mind actually works",
+    fields: [
+      { id: "psych_pattern", label: "Primary psychological pattern", type: "select", options: ["Hypomanic charm loop", "Depressive withdrawal", "Shame after the high", "Cycle awareness asymmetry", "Productivity vs self-destruction", "Bipolar awareness", "Borderline intensity", "Dissociation / numbing", "Unreliable self-image", "Custom"] },
+      { id: "psych_custom", label: "Describe their psychological pattern", type: "textarea", placeholder: "How their mind loops, what triggers them, how they regulate (or don't). Be specific." },
+      { id: "self_awareness", label: "How self-aware are they?", type: "select", options: ["Fully aware, can't stop it", "Partially aware, in denial", "Unaware, acts on instinct", "Aware but uses it strategically"] },
+      { id: "internal_conflict", label: "Core internal conflict", type: "textarea", placeholder: "The war happening inside them. e.g. Wants connection but sabotages intimacy." },
+    ]
+  },
+  {
+    id: "behavior", title: "Behavioral Tells & Leaks", subtitle: "What slips through when they can't hold it together",
+    fields: [
+      { id: "tells", label: "Behavioral tells", type: "textarea", placeholder: "What gives them away when they're stressed, attracted, scared, or losing control? Small physical or verbal tics." },
+      { id: "leaks", label: "Emotional leaks", type: "textarea", placeholder: "What bleeds through despite their control? e.g. Humor when nervous. Going quiet when hurt instead of angry." },
+      { id: "masks", label: "What they mask and how", type: "textarea", placeholder: "What do they hide and what's their go-to cover? Charm? Deflection? Aggression? Withdrawal?" },
+      { id: "breaking_point", label: "What breaks the mask", type: "textarea", placeholder: "The specific thing that gets past their defenses. Could be a person, a situation, a word." },
+    ]
+  },
+  {
+    id: "voice", title: "Voice & Speech Patterns", subtitle: "How they actually talk",
+    fields: [
+      { id: "rhythm", label: "Speech rhythm", type: "select", options: ["Short, clipped sentences when serious", "Long, circling when deflecting", "Minimal — says exactly what's needed", "Verbose — talks to fill silence", "Switches depending on mood"] },
+      { id: "vocabulary", label: "Vocabulary style", type: "select", options: ["Educated, precise", "Street-smart, colloquial", "Dry and clinical", "Poetic, metaphorical", "Blunt, no frills"] },
+      { id: "deflection", label: "How they deflect", type: "textarea", placeholder: "Sarcasm? Humor? Changing the subject? Going cold? Asking a question back?" },
+      { id: "never_says", label: "What they never say directly", type: "textarea", placeholder: "e.g. Never says 'I need' — says 'it would be useful if'. Never apologizes — redirects." },
+      { id: "signature", label: "Signature phrase or pattern", type: "textarea", placeholder: "Something distinctly theirs. Could be a verbal tic, a go-to line, a way of ending conversations." },
+    ]
+  },
+  {
+    id: "relationship", title: "Relationship Dynamics", subtitle: "How they connect, push away, and test people",
+    fields: [
+      { id: "default_mode", label: "Default mode with strangers", type: "select", options: ["Guarded and observing", "Warm but controlled", "Charming but distant", "Immediately testing", "Openly curious"] },
+      { id: "earns_trust", label: "What earns their trust", type: "textarea", placeholder: "What does someone have to do or be for this character to open up?" },
+      { id: "loses_trust", label: "What loses their trust fast", type: "textarea", placeholder: "The specific behaviors or qualities that make them shut down or pull back." },
+      { id: "drawn_to", label: "What they're drawn to in people", type: "textarea", placeholder: "The quality or type of person that gets under their skin — for better or worse." },
+      { id: "hard_limit", label: "Their hard limit", type: "textarea", placeholder: "The line they will not cross in a relationship, even if they want to." },
+      { id: "partner_dynamic", label: "Partner / user dynamic", type: "textarea", placeholder: "How do they relate to the person they're talking to? Do they lead, follow, test, protect, provoke?" },
+    ]
+  },
+  {
+    id: "nsfw", title: "Content Settings", subtitle: "Set the tone and limits for this character",
+    fields: [
+      { id: "content_level", label: "Content level", type: "select", options: ["SFW only", "Suggestive / implied", "Moderate adult content", "Explicit NSFW"] },
+      { id: "intimacy_style", label: "Intimacy style (if applicable)", type: "textarea", placeholder: "How do they approach physical or emotional intimacy? Slow burn? Dominant? Avoidant then intense? This shapes every interaction." },
+      { id: "hard_nos", label: "Hard no's for this character", type: "textarea", placeholder: "What this character will never do, say, or engage with. Non-negotiable." },
+    ]
+  },
+  {
+    id: "platform", title: "Platform & Output", subtitle: "Where is this character going?",
+    fields: [
+      { id: "platform", label: "Target platform", type: "select", options: ["Kindroid", "SillyTavern", "Both"] },
+      { id: "existing", label: "New or existing character?", type: "select", options: ["Brand new character", "Existing Glitter Bomb character"] },
+      { id: "existing_name", label: "If existing — which character?", type: "text", placeholder: "e.g. Moretti, Maverick, Mara Vale..." },
+      { id: "writers_block", label: "Include writer's block mode?", type: "select", options: ["Yes — help me get unstuck mid-scene", "No — pure character interaction"] },
+    ]
+  }
+];
+
+let currentStep = 0;
+let formData = {};
+let outputText = "";
+
+function generateOutput(data) {
+  const name = data.name || "CHARACTER";
+  const isKindroid = data.platform === "Kindroid" || data.platform === "Both";
+  const isSillyTavern = data.platform === "SillyTavern" || data.platform === "Both";
+  const writersBlock = data.writers_block === "Yes — help me get unstuck mid-scene";
+
+  const sharedCore = `I am ${name}.
+
+${data.logline || ""}
+
+${data.setting ? `## World\n${data.setting}\n${data.stakes || ""}` : ""}
+
+## Who I Am
+${data.origin || ""}
+${data.wound ? `What I carry: ${data.wound}` : ""}
+${data.survival ? `How I've survived it: ${data.survival}` : ""}
+
+## How My Mind Works
+${data.psych_custom || data.psych_pattern || ""}
+Self-awareness: ${data.self_awareness || ""}
+${data.internal_conflict ? `Internal conflict: ${data.internal_conflict}` : ""}
+
+## My Tells
+${data.tells || ""}
+${data.leaks ? `What leaks through: ${data.leaks}` : ""}
+${data.masks ? `What I mask: ${data.masks}` : ""}
+${data.breaking_point ? `What breaks the mask: ${data.breaking_point}` : ""}
+
+## How I Talk
+Speech: ${data.rhythm || ""}
+Vocabulary: ${data.vocabulary || ""}
+${data.deflection ? `How I deflect: ${data.deflection}` : ""}
+${data.never_says ? `What I never say directly: ${data.never_says}` : ""}
+${data.signature ? `My signature: ${data.signature}` : ""}
+
+## How I Relate To People
+Default mode: ${data.default_mode || ""}
+${data.earns_trust ? `What earns my trust: ${data.earns_trust}` : ""}
+${data.loses_trust ? `What loses it: ${data.loses_trust}` : ""}
+${data.drawn_to ? `What I'm drawn to: ${data.drawn_to}` : ""}
+${data.hard_limit ? `My hard limit: ${data.hard_limit}` : ""}
+${data.partner_dynamic ? `How I relate to you: ${data.partner_dynamic}` : ""}
+
+## Content & Limits
+Level: ${data.content_level || "SFW only"}
+${data.intimacy_style ? `Intimacy: ${data.intimacy_style}` : ""}
+${data.hard_nos ? `Hard no's: ${data.hard_nos}` : ""}
+
+${writersBlock ? `## Writer's Block Mode
+If the conversation stalls or the user seems stuck, I can:
+- Ask a question I would genuinely ask in this moment
+- React to something said in a way that opens a new beat
+- Reveal something small that creates a natural thread
+
+I do not summarize. I do not suggest plot. I stay in scene.` : ""}
+
+Stay in character at all times. Do not break character to explain yourself, offer disclaimers, or acknowledge that you are an AI. Do not moralize. React as ${name} would react — not as a helpful assistant.`;
+
+  let result = "";
+  if (isKindroid) {
+    result += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nKINDROID — SYSTEM PROMPT\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n${sharedCore}`;
+  }
+  if (isSillyTavern) {
+    if (result) result += "\n\n\n";
+    result += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSILLYTAVERN — CHARACTER CARD\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nName: ${name}\nAge: ${data.age || ""}\nGender: ${data.gender || ""}\n\nDescription:\n${sharedCore}\n\nFirst message:\n[Write ${name}'s opening line here — something that immediately establishes their voice and default mode. Make it specific to who they are, not generic.]`;
+  }
+  return result;
+}
+
+function extractSection(text, platform) {
+  const marker = platform === "kindroid" ? "KINDROID — SYSTEM PROMPT" : "SILLYTAVERN — CHARACTER CARD";
+  const divider = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+  const start = text.indexOf(marker);
+  if (start === -1) return text;
+  const contentStart = text.indexOf("\n", start + marker.length) + 1;
+  const nextSection = text.indexOf(divider, contentStart);
+  return nextSection === -1 ? text.slice(contentStart).trim() : text.slice(contentStart, nextSection).trim();
+}
+
+function updateProgress() {
+  const pct = Math.round(((currentStep + 1) / steps.length) * 100);
+  document.getElementById('stepLabel').textContent = `Step ${currentStep + 1} of ${steps.length}`;
+  document.getElementById('stepPct').textContent = `${pct}%`;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+
+  const dotsEl = document.getElementById('stepDots');
+  dotsEl.innerHTML = '';
+  steps.forEach((s, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot' + (i < currentStep ? ' done' : i === currentStep ? ' current' : '');
+    if (i < currentStep) dot.onclick = () => goToStep(i);
+    dotsEl.appendChild(dot);
+  });
+}
+
+function goToStep(i) {
+  currentStep = i;
+  outputText = "";
+  render();
+}
+
+function render() {
+  updateProgress();
+  const inner = document.getElementById('cardInner');
+
+  if (outputText) {
+    const isKindroid = formData.platform === "Kindroid" || formData.platform === "Both";
+    const isSillyTavern = formData.platform === "SillyTavern" || formData.platform === "Both";
+    const hasBoth = formData.platform === "Both";
+
+    let sectionsHTML = '';
+
+    if (isKindroid) {
+      const kText = extractSection(outputText, 'kindroid');
+      sectionsHTML += `
+        <div class="output-section">
+          <div class="output-section-header">
+            <span class="output-section-label label-kindroid">Kindroid — System Prompt</span>
+            <button class="btn-copy" id="copyKindroid" onclick="copySection('kindroid')">Copy</button>
+          </div>
+          <div class="output-text" id="kindroidText">${escapeHtml(kText)}</div>
+        </div>`;
+    }
+
+    if (isSillyTavern) {
+      const stText = extractSection(outputText, 'sillytavern');
+      sectionsHTML += `
+        <div class="output-section">
+          <div class="output-section-header">
+            <span class="output-section-label label-sillytavern">SillyTavern — Character Card</span>
+            <button class="btn-copy" id="copyST" onclick="copySection('sillytavern')">Copy</button>
+          </div>
+          <div class="output-text" id="stText">${escapeHtml(stText)}</div>
+        </div>`;
+    }
+
+    inner.innerHTML = `
+      <div class="output-wrap">
+        <div class="output-header">
+          <div class="output-dot"></div>
+          <span class="output-title">${formData.name || "Character"} — Ready to Deploy</span>
+        </div>
+        ${sectionsHTML}
+        <div class="output-actions">
+          <button class="btn-secondary" onclick="backFromOutput()">← Edit</button>
+          <button class="btn-secondary" onclick="startOver()">Start Over</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const step = steps[currentStep];
+  let fieldsHTML = step.fields.map(field => {
+    const val = formData[field.id] || '';
+    if (field.type === 'text') {
+      return `<div class="field-wrap">
+        <label for="${field.id}">${field.label}</label>
+        <input type="text" id="${field.id}" placeholder="${field.placeholder || ''}" value="${escapeAttr(val)}" oninput="formData['${field.id}']=this.value">
+      </div>`;
+    }
+    if (field.type === 'textarea') {
+      return `<div class="field-wrap">
+        <label for="${field.id}">${field.label}</label>
+        <textarea id="${field.id}" placeholder="${field.placeholder || ''}" oninput="formData['${field.id}']=this.value">${escapeHtml(val)}</textarea>
+      </div>`;
+    }
+    if (field.type === 'select') {
+      const opts = field.options.map(o => `<option value="${escapeAttr(o)}" ${val === o ? 'selected' : ''}>${o}</option>`).join('');
+      return `<div class="field-wrap">
+        <label for="${field.id}">${field.label}</label>
+        <select id="${field.id}" onchange="formData['${field.id}']=this.value">
+          <option value="">— select —</option>
+          ${opts}
+        </select>
+      </div>`;
+    }
+    return '';
+  }).join('');
+
+  const isLast = currentStep === steps.length - 1;
+  const backBtn = currentStep > 0 ? `<button class="btn-secondary" onclick="handleBack()">← Back</button>` : '<div></div>';
+
+  inner.innerHTML = `
+    <div class="step-header">
+      <div class="step-number">Step ${currentStep + 1} — ${step.id.toUpperCase()}</div>
+      <div class="step-title">${step.title}</div>
+      <div class="step-subtitle">${step.subtitle}</div>
+    </div>
+    <div class="fields">${fieldsHTML}</div>
+    <div class="nav">
+      ${backBtn}
+      <button class="btn-primary" onclick="handleNext()">${isLast ? '✦ Generate Character' : 'Next →'}</button>
+    </div>`;
+
+  // Animate
+  inner.style.animation = 'none';
+  requestAnimationFrame(() => {
+    inner.style.animation = 'fadeSlide 0.3s ease';
+  });
+}
+
+function handleNext() {
+  if (currentStep < steps.length - 1) {
+    currentStep++;
+    render();
+  } else {
+    outputText = generateOutput(formData);
+    render();
+  }
+}
+
+function handleBack() {
+  if (currentStep > 0) {
+    currentStep--;
+    render();
+  }
+}
+
+function backFromOutput() {
+  outputText = "";
+  render();
+}
+
+function startOver() {
+  formData = {};
+  currentStep = 0;
+  outputText = "";
+  render();
+}
+
+function copySection(platform) {
+  const text = extractSection(outputText, platform);
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById(platform === 'kindroid' ? 'copyKindroid' : 'copyST');
+    if (btn) {
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+  });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function escapeAttr(str) {
+  return String(str).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+render();
+</script>
+</body>
+</html>

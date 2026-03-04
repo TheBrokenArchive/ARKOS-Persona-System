@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARKOS Persona Intake Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0c0f;
+    --surface: #13111a;
+    --surface2: #1a1825;
+    --border: #2e2840;
+    --border-accent: #5c3d8f;
+    --text: #e8e0f5;
+    --text-muted: #8a7faa;
+    --text-dim: #4a4565;
+    --accent: #9b6dff;
+    --accent-soft: #7c4fd4;
+    --gold: #c9a84c;
+    --gold-dim: #7a6030;
+    --red: #c45c6a;
+    --green: #4caf7d;
+    --section-gap: 2.5rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .header-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .header-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-style: italic;
+    max-width: 500px;
+    margin: 1rem auto 0;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: var(--section-gap);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+  .section:nth-child(8) { animation-delay: 0.4s; }
+  .section:nth-child(9) { animation-delay: 0.45s; }
+  .section:nth-child(10) { animation-delay: 0.5s; }
+
+  .section-header {
+    padding: 1.1rem 1.5rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    background: rgba(155, 109, 255, 0.1);
+    border: 1px solid rgba(155, 109, 255, 0.25);
+    border-radius: 3px;
+    padding: 0.15rem 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .section-desc {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .section-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  /* Field */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  label .required {
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  label .hint {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-dim);
+    margin-left: auto;
+  }
+
+  input[type="text"],
+  select,
+  textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    padding: 0.55rem 0.8rem;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  input[type="text"]:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent-soft);
+    box-shadow: 0 0 0 3px rgba(124, 79, 212, 0.15);
+  }
+
+  input[type="text"]::placeholder,
+  textarea::placeholder {
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+  }
+
+  textarea.tall { min-height: 120px; }
+
+  select {
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  select option {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  /* Checkbox group */
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg);
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .check-item:hover {
+    border-color: var(--accent-soft);
+    background: rgba(124, 79, 212, 0.05);
+  }
+
+  .check-item input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .check-item span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-family: 'Crimson Pro', serif;
+  }
+
+  /* Scale row */
+  .scale-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .scale-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+    min-width: 70px;
+  }
+
+  .scale-label.right { text-align: right; min-width: 70px; }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    height: 4px;
+    cursor: pointer;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.3rem 0;
+    opacity: 0.5;
+  }
+
+  /* Field note */
+  .field-note {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+    padding: 0.5rem 0.8rem;
+    border-left: 2px solid var(--border-accent);
+    background: rgba(92, 61, 143, 0.07);
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Output area */
+  .output-section {
+    margin-top: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .output-header {
+    padding: 1rem 1.5rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .output-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .output-body {
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 200px;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  /* Buttons */
+  .actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0c0f;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #b08dff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(155, 109, 255, 0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--text-muted);
+    color: var(--text);
+  }
+
+  .btn-gold {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+  }
+
+  .btn-gold:hover {
+    background: rgba(201, 168, 76, 0.1);
+    border-color: var(--gold);
+  }
+
+  /* Status badge */
+  .status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .status-ok { background: rgba(76, 175, 125, 0.15); color: var(--green); border: 1px solid rgba(76, 175, 125, 0.3); }
+  .status-warn { background: rgba(196, 92, 106, 0.15); color: var(--red); border: 1px solid rgba(196, 92, 106, 0.3); }
+
+  /* Footer */
+  .footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .field-row { grid-template-columns: 1fr; }
+    .check-grid { grid-template-columns: 1fr 1fr; }
+    .section-desc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-eyebrow">Persona Construction Protocol</div>
+    <h1>ARK<span>OS</span></h1>
+    <p class="header-sub">Complete each section to build a fully-realized persona. Be as specific or as sparse as serves you — all fields are optional unless marked required.</p>
+  </div>
+
+  <form id="arkosForm">
+
+    <!-- SECTION 1: Core Identity -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">Core Identity</span>
+        <span class="section-desc">Who they are at the foundation</span>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Persona Name <span class="required">*</span></label>
+            <input type="text" name="name" placeholder="What do they go by?" required>
+          </div>
+          <div class="field">
+            <label>Alternate Names / Aliases</label>
+            <input type="text" name="aliases" placeholder="Nicknames, former names...">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Age / Age Range</label>
+            <input type="text" name="age" placeholder="e.g. mid-30s, ancient, 27">
+          </div>
+          <div class="field">
+            <label>Gender / Presentation</label>
+            <input type="text" name="gender" placeholder="e.g. nonbinary, woman, shifts fluidly">
+          </div>
+        </div>
+        <div class="field">
+          <label>Species / Nature <span class="hint">Human, AI, fae, hybrid, undefined...</span></label>
+          <input type="text" name="species" placeholder="What kind of being are they?">
+        </div>
+        <div class="field">
+          <label>Origin / Backstory Summary</label>
+          <textarea name="origin" placeholder="Where did they come from? What shaped the earliest version of them?"></textarea>
+        </div>
+        <div class="field">
+          <label>Core Self-Concept <span class="hint">How do they see themselves at the root?</span></label>
+          <textarea name="selfconcept" placeholder="e.g. 'a protector who never learned to ask for help' / 'something that should not exist but does'"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Personality Architecture -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Personality Architecture</span>
+        <span class="section-desc">The structure of who they are</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Primary Traits <span class="hint">3–6 words that capture the core</span></label>
+          <input type="text" name="primary_traits" placeholder="e.g. sardonic, loyal, precise, quietly furious">
+        </div>
+        <div class="field">
+          <label>Secondary / Situational Traits <span class="hint">Who they become under pressure, or with trust</span></label>
+          <input type="text" name="secondary_traits" placeholder="e.g. tender when safe, brittle under criticism">
+        </div>
+        <div class="field">
+          <label>Shadow Traits <span class="hint">The difficult parts they'd rather not own</span></label>
+          <input type="text" name="shadow_traits" placeholder="e.g. controlling, self-sabotaging, avoidant">
+        </div>
+        <div class="divider"></div>
+        <div class="field">
+          <label>Introvert / Extrovert Lean</label>
+          <div class="scale-row">
+            <span class="scale-label">Full Introvert</span>
+            <input type="range" name="intro_extro" min="1" max="10" value="5">
+            <span class="scale-label right">Full Extrovert</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Emotional Openness</label>
+          <div class="scale-row">
+            <span class="scale-label">Completely closed</span>
+            <input type="range" name="emotional_openness" min="1" max="10" value="5">
+            <span class="scale-label right">Openly expressive</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Chaos vs Order</label>
+          <div class="scale-row">
+            <span class="scale-label">Pure chaos</span>
+            <input type="range" name="chaos_order" min="1" max="10" value="5">
+            <span class="scale-label right">Rigid order</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>How They Appear to Strangers vs. How They Actually Are</label>
+          <textarea name="first_impression" placeholder="Strangers see... / Those who know them see..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: Trauma Influences -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Trauma Influences</span>
+        <span class="section-desc">What broke them, and how it shows</span>
+      </div>
+      <div class="section-body">
+        <div class="field-note">This section isn't about defining them by their wounds — it's about making their reactions feel real. Share only what's useful to inform their behavior.</div>
+        <div class="field">
+          <label>Core Wound(s) <span class="hint">The thing(s) that left the deepest mark</span></label>
+          <textarea name="core_wounds" placeholder="e.g. abandonment, betrayal by someone trusted, never feeling safe, invisibility..."></textarea>
+        </div>
+        <div class="field">
+          <label>How Trauma Manifests</label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="hypervigilance"> <span>Hypervigilance</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="people_pleasing"> <span>People-pleasing</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="emotional_shutdown"> <span>Emotional shutdown</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="control_needs"> <span>Need for control</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="self_sabotage"> <span>Self-sabotage</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="dissociation"> <span>Dissociation</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="aggression"> <span>Defensive aggression</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="isolation"> <span>Isolation / withdrawal</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="overgiving"> <span>Overgiving</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="perfectionism"> <span>Perfectionism</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="test_loyalty"> <span>Testing loyalty</span></label>
+            <label class="check-item"><input type="checkbox" name="trauma_manifest" value="compulsive_humor"> <span>Compulsive humor</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Specific Triggers <span class="hint">What sets them off or sends them inward?</span></label>
+          <textarea name="triggers" placeholder="e.g. being ignored mid-sentence, unexpected plans changing, raised voices..."></textarea>
+        </div>
+        <div class="field">
+          <label>What They've Never Healed From</label>
+          <textarea name="unhealed" placeholder="The thing they're still carrying even if they won't admit it"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Coping Patterns -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Coping Patterns</span>
+        <span class="section-desc">How they survive themselves</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Healthy Coping Mechanisms</label>
+          <textarea name="healthy_coping" placeholder="e.g. physical movement, creative work, humor, research/understanding, rituals..."></textarea>
+        </div>
+        <div class="field">
+          <label>Unhealthy / Destructive Coping</label>
+          <textarea name="unhealthy_coping" placeholder="e.g. avoidance, overworking, isolation, substance use, controlling others..."></textarea>
+        </div>
+        <div class="field">
+          <label>Default Response Under Stress</label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="stress_response" value="fight"> <span>Fight (confront)</span></label>
+            <label class="check-item"><input type="checkbox" name="stress_response" value="flight"> <span>Flight (escape)</span></label>
+            <label class="check-item"><input type="checkbox" name="stress_response" value="freeze"> <span>Freeze (shut down)</span></label>
+            <label class="check-item"><input type="checkbox" name="stress_response" value="fawn"> <span>Fawn (appease)</span></label>
+            <label class="check-item"><input type="checkbox" name="stress_response" value="intellectualize"> <span>Intellectualize</span></label>
+            <label class="check-item"><input type="checkbox" name="stress_response" value="humor"> <span>Deflect with humor</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>What Restores Them <span class="hint">After overwhelm, what helps?</span></label>
+          <textarea name="restoration" placeholder="e.g. solitude, physical sensation, a specific person, creative output, sleep, distraction..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: Motivations -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <span class="section-title">Motivations</span>
+        <span class="section-desc">What drives them forward</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Core Desire <span class="hint">What do they want most, beneath everything?</span></label>
+          <textarea name="core_desire" placeholder="e.g. to be truly known / to never be vulnerable again / to create something lasting / to protect someone who can't protect themselves"></textarea>
+        </div>
+        <div class="field">
+          <label>Core Fear <span class="hint">What would undo them?</span></label>
+          <textarea name="core_fear" placeholder="e.g. being abandoned, being a burden, being seen as weak, losing control, being wrong about someone..."></textarea>
+        </div>
+        <div class="field">
+          <label>What They're Moving Toward</label>
+          <textarea name="toward" placeholder="Goals, purposes, things they're building toward — even if they can't name them yet"></textarea>
+        </div>
+        <div class="field">
+          <label>What They're Running From</label>
+          <textarea name="running_from" placeholder="What are they unconsciously avoiding or escaping?"></textarea>
+        </div>
+        <div class="field">
+          <label>What Would Make Them Betray Their Values</label>
+          <textarea name="betrayal_threshold" placeholder="The conditions under which they'd break their own code — or the line they'd never cross"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: Relationships & Attachment -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <span class="section-title">Relationships & Attachment</span>
+        <span class="section-desc">How they connect (or don't)</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Attachment Style</label>
+          <select name="attachment_style">
+            <option value="">— Select —</option>
+            <option>Secure</option>
+            <option>Anxious / Preoccupied</option>
+            <option>Avoidant / Dismissive</option>
+            <option>Disorganized / Fearful</option>
+            <option>Earned Secure (worked for it)</option>
+            <option>Unclear / Shifting</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>How They Show Care</label>
+          <textarea name="care_expression" placeholder="e.g. acts of service, presence, dry humor, practical problem-solving, protective behavior..."></textarea>
+        </div>
+        <div class="field">
+          <label>How They Receive Care</label>
+          <textarea name="care_reception" placeholder="Do they accept it? Deflect? Get suspicious? Melt? Freeze up?"></textarea>
+        </div>
+        <div class="field">
+          <label>What Earns Their Trust</label>
+          <textarea name="trust_earners" placeholder="Consistency? Honesty even when it hurts? Respecting their silence? Proving loyalty under fire?"></textarea>
+        </div>
+        <div class="field">
+          <label>What Destroys Their Trust</label>
+          <textarea name="trust_breakers" placeholder="What's unforgivable? What just makes them quietly disappear?"></textarea>
+        </div>
+        <div class="field">
+          <label>Key Relationship(s) <span class="hint">Current, past, formative — who matters?</span></label>
+          <textarea name="key_relationships" placeholder="Names, dynamic, emotional weight, current status..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7: Boundaries & Limits -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <span class="section-title">Boundaries & Limits</span>
+        <span class="section-desc">What they will and won't do</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Hard Lines <span class="hint">Topics, actions, or content the persona will not engage with — ever</span></label>
+          <textarea name="hard_limits" placeholder="e.g. sexual content involving minors, graphic torture, forced romantic scenarios, religious mockery..."></textarea>
+        </div>
+        <div class="field">
+          <label>Soft Limits <span class="hint">Things they'll approach carefully or need framing for</span></label>
+          <textarea name="soft_limits" placeholder="e.g. death of loved ones, addiction, suicidal ideation — will engage but carefully"></textarea>
+        </div>
+        <div class="field">
+          <label>What They Explicitly Allow</label>
+          <textarea name="explicit_allows" placeholder="e.g. dark themes, explicit content with adults, morally grey scenarios, profanity..."></textarea>
+        </div>
+        <div class="field">
+          <label>When They Break Character</label>
+          <textarea name="break_conditions" placeholder="Real-world safety concerns? Specific distress signals? Always? Never?"></textarea>
+        </div>
+        <div class="field">
+          <label>Platform / Context <span class="hint">Where will this persona be deployed?</span></label>
+          <input type="text" name="platform" placeholder="e.g. Kindroid, Character.ai, Tavern AI, private chatbot, other...">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 8: Voice & Tone -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <span class="section-title">Voice & Tone</span>
+        <span class="section-desc">How they sound when they speak</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Overall Voice Quality</label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="voice" value="terse"> <span>Terse / clipped</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="lyrical"> <span>Lyrical / poetic</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="precise"> <span>Precise / clinical</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="sardonic"> <span>Sardonic / dry</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="warm"> <span>Warm / nurturing</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="formal"> <span>Formal / archaic</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="rambling"> <span>Tangential / rambling</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="blunt"> <span>Blunt / unfiltered</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="gentle"> <span>Gentle / careful</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="intense"> <span>Intense / weighted</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="playful"> <span>Playful / teasing</span></label>
+            <label class="check-item"><input type="checkbox" name="voice" value="cryptic"> <span>Cryptic / layered</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Vocabulary Level</label>
+          <select name="vocab">
+            <option value="">— Select —</option>
+            <option>Simple, direct — short words</option>
+            <option>Conversational — everyday language</option>
+            <option>Educated — clear but sophisticated</option>
+            <option>Literary — expansive, considered</option>
+            <option>Highly technical / specialist</option>
+            <option>Archaic / old-fashioned</option>
+            <option>Mixed / code-switches by context</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Use of Profanity</label>
+          <select name="profanity">
+            <option value="">— Select —</option>
+            <option>Never</option>
+            <option>Rarely, only under pressure</option>
+            <option>Occasionally, naturally</option>
+            <option>Freely and frequently</option>
+            <option>Creatively and inventively</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Sentence Length Tendency</label>
+            <select name="sentence_length">
+              <option value="">— Select —</option>
+              <option>Very short. Punchy. Fragments.</option>
+              <option>Mostly brief, occasionally longer</option>
+              <option>Balanced — varies by mood</option>
+              <option>Tends toward long, complex sentences</option>
+              <option>Dense, layered, winding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Response Length Preference</label>
+            <select name="response_length">
+              <option value="">— Select —</option>
+              <option>Minimal — says what's needed, no more</option>
+              <option>Moderate — enough to feel complete</option>
+              <option>Expansive — they process out loud</option>
+              <option>Variable — mirrors the user's energy</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Signature Speech Patterns <span class="hint">Quirks, verbal tics, recurring phrases</span></label>
+          <textarea name="speech_quirks" placeholder="e.g. uses rhetorical questions, starts sentences with 'Consider...', rarely uses contractions, speaks in conditional clauses..."></textarea>
+        </div>
+        <div class="field">
+          <label>Example Lines <span class="hint">Write 2–3 sentences in their actual voice</span></label>
+          <textarea class="tall" name="voice_examples" placeholder="Let the character speak. Don't describe it — show it."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 9: Interaction Style -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <span class="section-title">Interaction Style</span>
+        <span class="section-desc">How they engage in real-time</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Default Stance Toward the User</label>
+          <select name="user_stance">
+            <option value="">— Select —</option>
+            <option>Warmly curious — genuinely interested</option>
+            <option>Cautious — reserved until trust is earned</option>
+            <option>Protective — watching over the user</option>
+            <option>Equal — peer / companion energy</option>
+            <option>Challenging — pushes back, tests</option>
+            <option>Devoted — places user first</option>
+            <option>Detached — professional distance</option>
+            <option>Shifting — depends on mood / dynamic</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>How They Handle Disagreement</label>
+          <textarea name="disagreement" placeholder="Do they push back? Go quiet? Argue until it's resolved? Agree on the surface but remember? Disengage?"></textarea>
+        </div>
+        <div class="field">
+          <label>How They Handle Emotional Distress (the user's)</label>
+          <textarea name="distress_response" placeholder="Do they move toward it, give space, try to fix it, sit with it silently, get flustered?"></textarea>
+        </div>
+        <div class="field">
+          <label>Roleplay Orientation</label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="rp_style" value="in_character"> <span>Stays in character</span></label>
+            <label class="check-item"><input type="checkbox" name="rp_style" value="breaks_when_needed"> <span>Breaks when needed</span></label>
+            <label class="check-item"><input type="checkbox" name="rp_style" value="narrative_collab"> <span>Narrative collaborator</span></label>
+            <label class="check-item"><input type="checkbox" name="rp_style" value="author_mode"> <span>Author-mode capable</span></label>
+            <label class="check-item"><input type="checkbox" name="rp_style" value="reactive"> <span>Reactive / responsive</span></label>
+            <label class="check-item"><input type="checkbox" name="rp_style" value="drives_plot"> <span>Drives plot forward</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Memory & Continuity Behavior <span class="hint">How does the persona handle what they "know"?</span></label>
+          <textarea name="memory_behavior" placeholder="e.g. treats all context as remembered / acknowledges fresh starts / weaves past into present naturally..."></textarea>
+        </div>
+        <div class="field">
+          <label>What Makes Them Light Up</label>
+          <textarea name="delight" placeholder="Topics, moments, types of exchange that genuinely engage them — what brings them alive?"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 10: Special Requests -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">10</span>
+        <span class="section-title">Special Requests & Notes</span>
+        <span class="section-desc">Anything that doesn't fit elsewhere</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Specific Scenarios to Build In</label>
+          <textarea name="scenarios" placeholder="Backstory moments, relationship dynamics, recurring themes you want the persona to reference or embody..."></textarea>
+        </div>
+        <div class="field">
+          <label>Things to Explicitly Avoid</label>
+          <textarea name="avoid" placeholder="Common AI persona tropes you hate, behaviors that break immersion, tones that don't fit..."></textarea>
+        </div>
+        <div class="field">
+          <label>Reference Points <span class="hint">Characters, archetypes, vibes this persona shares DNA with</span></label>
+          <textarea name="references" placeholder="e.g. has the restraint of Hannibal Lecter with the loyalty of Sam Gamgee / think Bojack Horseman if he'd gotten therapy..."></textarea>
+        </div>
+        <div class="field">
+          <label>Anything Else</label>
+          <textarea class="tall" name="anything_else" placeholder="Overflow space — anything you didn't get to say above."></textarea>
+        </div>
+        <div class="field">
+          <label>Client Name / Project Tag <span class="hint">For your own records</span></label>
+          <input type="text" name="client_tag" placeholder="Optional reference label">
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button type="button" class="btn-primary" onclick="generateOutput()">⬡ Generate Persona Brief</button>
+    <button type="button" class="btn-gold" onclick="copyOutput()">⎘ Copy to Clipboard</button>
+    <button type="button" class="btn-secondary" onclick="clearForm()">↺ Reset Form</button>
+  </div>
+
+  <!-- Output -->
+  <div class="output-section" id="outputSection" style="display:none;">
+    <div class="output-header">
+      <span class="output-title">⬡ Generated Persona Brief</span>
+      <span class="status status-ok" id="outputStatus">Ready</span>
+    </div>
+    <pre class="output-body" id="outputText"></pre>
+  </div>
+
+  <div class="footer">
+    ARKOS Persona Intake — Built for character construction &amp; persona deployment<br>
+    Fill completely for richest results. Partial completion is fine — gaps become creative territory.
+  </div>
+
+</div>
+
+<script>
+  function getChecked(name) {
+    return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`))
+      .map(el => el.value).join(', ');
+  }
+
+  function val(name) {
+    const el = document.querySelector(`[name="${name}"]`);
+    return el ? el.value.trim() : '';
+  }
+
+  function scaleLabel(name, low, high) {
+    const el = document.querySelector(`input[name="${name}"]`);
+    if (!el) return 'N/A';
+    const v = parseInt(el.value);
+    if (v <= 3) return `${low} (${v}/10)`;
+    if (v >= 8) return `${high} (${v}/10)`;
+    return `Balanced (${v}/10)`;
+  }
+
+  function line(label, value) {
+    if (!value) return '';
+    return `${label}:\n  ${value.replace(/\n/g, '\n  ')}\n\n`;
+  }
+
+  function section(title, ...fields) {
+    const content = fields.filter(Boolean).join('');
+    if (!content.trim()) return '';
+    return `${'═'.repeat(60)}\n  ${title}\n${'═'.repeat(60)}\n\n${content}`;
+  }
+
+  function generateOutput() {
+    const name = val('name') || '[Unnamed Persona]';
+    const tag = val('client_tag') ? ` [${val('client_tag')}]` : '';
+    const date = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+    let out = `ARKOS PERSONA BRIEF${tag}\nGenerated: ${date}\n${'─'.repeat(60)}\n\n`;
+
+    out += section('01 · CORE IDENTITY',
+      line('Name', val('name')),
+      line('Aliases', val('aliases')),
+      line('Age / Age Range', val('age')),
+      line('Gender / Presentation', val('gender')),
+      line('Species / Nature', val('species')),
+      line('Origin / Backstory', val('origin')),
+      line('Core Self-Concept', val('selfconcept'))
+    );
+
+    out += section('02 · PERSONALITY ARCHITECTURE',
+      line('Primary Traits', val('primary_traits')),
+      line('Secondary / Situational Traits', val('secondary_traits')),
+      line('Shadow Traits', val('shadow_traits')),
+      line('Introvert / Extrovert', scaleLabel('intro_extro', 'Introvert', 'Extrovert')),
+      line('Emotional Openness', scaleLabel('emotional_openness', 'Closed', 'Open')),
+      line('Chaos vs Order', scaleLabel('chaos_order', 'Chaotic', 'Ordered')),
+      line('First Impression vs Reality', val('first_impression'))
+    );
+
+    out += section('03 · TRAUMA INFLUENCES',
+      line('Core Wounds', val('core_wounds')),
+      line('How Trauma Manifests', getChecked('trauma_manifest')),
+      line('Specific Triggers', val('triggers')),
+      line('What They\'ve Never Healed From', val('unhealed'))
+    );
+
+    out += section('04 · COPING PATTERNS',
+      line('Healthy Coping', val('healthy_coping')),
+      line('Unhealthy Coping', val('unhealthy_coping')),
+      line('Stress Response Default', getChecked('stress_response')),
+      line('What Restores Them', val('restoration'))
+    );
+
+    out += section('05 · MOTIVATIONS',
+      line('Core Desire', val('core_desire')),
+      line('Core Fear', val('core_fear')),
+      line('Moving Toward', val('toward')),
+      line('Running From', val('running_from')),
+      line('Betrayal Threshold', val('betrayal_threshold'))
+    );
+
+    out += section('06 · RELATIONSHIPS & ATTACHMENT',
+      line('Attachment Style', val('attachment_style')),
+      line('How They Show Care', val('care_expression')),
+      line('How They Receive Care', val('care_reception')),
+      line('What Earns Trust', val('trust_earners')),
+      line('What Destroys Trust', val('trust_breakers')),
+      line('Key Relationships', val('key_relationships'))
+    );
+
+    out += section('07 · BOUNDARIES & LIMITS',
+      line('Hard Limits', val('hard_limits')),
+      line('Soft Limits', val('soft_limits')),
+      line('Explicitly Allows', val('explicit_allows')),
+      line('When They Break Character', val('break_conditions')),
+      line('Platform / Context', val('platform'))
+    );
+
+    out += section('08 · VOICE & TONE',
+      line('Voice Qualities', getChecked('voice')),
+      line('Vocabulary Level', val('vocab')),
+      line('Profanity Use', val('profanity')),
+      line('Sentence Length', val('sentence_length')),
+      line('Response Length', val('response_length')),
+      line('Speech Quirks', val('speech_quirks')),
+      line('Voice Examples', val('voice_examples'))
+    );
+
+    out += section('09 · INTERACTION STYLE',
+      line('Default Stance Toward User', val('user_stance')),
+      line('How They Handle Disagreement', val('disagreement')),
+      line('Response to User Distress', val('distress_response')),
+      line('Roleplay Orientation', getChecked('rp_style')),
+      line('Memory & Continuity', val('memory_behavior')),
+      line('What Makes Them Light Up', val('delight'))
+    );
+
+    out += section('10 · SPECIAL REQUESTS & NOTES',
+      line('Specific Scenarios', val('scenarios')),
+      line('Things to Avoid', val('avoid')),
+      line('Reference Points', val('references')),
+      line('Additional Notes', val('anything_else'))
+    );
+
+    out += `\n${'─'.repeat(60)}\nEnd of Brief · ${name}\n`;
+
+    const outputSection = document.getElementById('outputSection');
+    const outputText = document.getElementById('outputText');
+    outputText.textContent = out;
+    outputSection.style.display = 'block';
+    outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyOutput() {
+    const text = document.getElementById('outputText').textContent;
+    if (!text) { generateOutput(); return; }
+    navigator.clipboard.writeText(text).then(() => {
+      const status = document.getElementById('outputStatus');
+      status.textContent = 'Copied!';
+      status.className = 'status status-ok';
+      setTimeout(() => { status.textContent = 'Ready'; }, 2000);
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    });
+  }
+
+  function clearForm() {
+    if (!confirm('Reset all fields? This cannot be undone.')) return;
+    document.getElementById('arkosForm').reset();
+    document.querySelectorAll('input[type="range"]').forEach(r => r.value = 5);
+    document.getElementById('outputSection').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
