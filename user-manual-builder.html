@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How To Work With Me — AI Instruction Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;500;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #16161f;
+  --border: #22222f;
+  --border-active: #5b4aff;
+  --accent: #5b4aff;
+  --accent2: #ff4a8a;
+  --accent3: #4affb4;
+  --text: #e8e6ff;
+  --text-dim: #7a78a0;
+  --text-muted: #3a3858;
+  --warning: #ffaa4a;
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(91,74,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 85% 100%, rgba(255,74,138,0.06) 0%, transparent 50%);
+  min-height: 100vh;
+  font-family: 'Space Mono', monospace;
+  color: var(--text);
+  padding: 0 0 6rem;
+}
+
+/* HEADER */
+header {
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent3), transparent);
+}
+
+.header-label {
+  font-family: 'Anybody', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  font-family: 'Anybody', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent) 50%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header p {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* PROGRESS */
+.progress-bar {
+  display: flex;
+  gap: 4px;
+  padding: 1.5rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.progress-step {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.3s;
+  max-width: 60px;
+}
+
+.progress-step.active { background: var(--accent); }
+.progress-step.done { background: var(--accent3); }
+
+/* MAIN */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  padding: 2.5rem 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.section-number {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Anybody', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* FORM ELEMENTS */
+.field {
+  margin-bottom: 1.75rem;
+}
+
+label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+label span {
+  color: var(--accent2);
+  font-size: 0.65rem;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-left: 0.5rem;
+  font-style: italic;
+}
+
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 3px rgba(91,74,255,0.1);
+}
+
+select option { background: var(--surface2); }
+
+textarea { min-height: 90px; }
+
+/* CHECKBOX GRID */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: var(--surface);
+}
+
+.check-item:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+}
+
+.check-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  accent-color: var(--accent);
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.check-item span {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.check-item:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(91,74,255,0.08);
+}
+
+.check-item:has(input:checked) span { color: var(--text); }
+
+/* RADIO GROUP */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--surface);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.radio-item:hover { border-color: var(--accent); color: var(--text); }
+
+.radio-item input[type="radio"] {
+  width: 12px;
+  height: 12px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.radio-item:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(91,74,255,0.12);
+  color: var(--text);
+}
+
+/* TAG INPUT */
+.tag-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* RANGE */
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.range-label {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  min-width: 80px;
+  text-align: right;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+}
+
+.range-labels span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2rem 0;
+}
+
+/* BUTTONS */
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 0 0;
+  gap: 1rem;
+}
+
+button {
+  font-family: 'Anybody', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover { background: #7060ff; transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover { border-color: var(--accent); color: var(--text); }
+
+.btn-generate {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+}
+
+.btn-generate:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(91,74,255,0.3); }
+
+/* OUTPUT */
+#output-section {
+  display: none;
+}
+
+#output-section.active { display: block; }
+
+.output-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.output-box pre {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+.copy-btn.copied { border-color: var(--accent3); color: var(--accent3); }
+
+.platform-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.platform-tab {
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-dim);
+  transition: all 0.2s;
+  font-family: 'Space Mono', monospace;
+}
+
+.platform-tab.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(91,74,255,0.08);
+}
+
+.output-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* CALLOUT */
+.callout {
+  background: rgba(91,74,255,0.06);
+  border: 1px solid rgba(91,74,255,0.2);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.callout strong { color: var(--accent); }
+
+/* EXAMPLE */
+.example-tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  border: 1px solid rgba(74,255,180,0.3);
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  margin-bottom: 0.35rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">The Broken Archive — Character Labs</div>
+  <h1>How To Work With Me</h1>
+  <p>Build your AI instruction set. Tell it who you are, how you think, and what you need — so it actually delivers.</p>
+</header>
+
+<div class="progress-bar" id="progressBar">
+  <div class="progress-step active" id="step0"></div>
+  <div class="progress-step" id="step1"></div>
+  <div class="progress-step" id="step2"></div>
+  <div class="progress-step" id="step3"></div>
+  <div class="progress-step" id="step4"></div>
+  <div class="progress-step" id="step5"></div>
+  <div class="progress-step" id="step6"></div>
+  <div class="progress-step" id="step7"></div>
+</div>
+
+<main>
+
+<!-- SECTION 0: IDENTITY -->
+<div class="section active" id="section-0">
+  <div class="section-header">
+    <div class="section-number">Section 01 / 08</div>
+    <div class="section-title">Who Are You</div>
+    <div class="section-desc">The basics. How you want to be addressed and the context the AI needs to understand who it's working with.</div>
+  </div>
+
+  <div class="field">
+    <label>What should the AI call you? <span>name, nickname, handle — your call</span></label>
+    <input type="text" id="name" placeholder="e.g. Mary, Kitten, Alex, they/them preferred...">
+  </div>
+
+  <div class="field">
+    <label>Generation / Age Range <span>optional but helps with tone calibration</span></label>
+    <div class="radio-group">
+      <label class="radio-item"><input type="radio" name="gen" value="Gen Z (born 1997–2012)"> <span>Gen Z</span></label>
+      <label class="radio-item"><input type="radio" name="gen" value="Millennial (born 1981–1996)"> <span>Millennial</span></label>
+      <label class="radio-item"><input type="radio" name="gen" value="Gen X (born 1965–1980)"> <span>Gen X</span></label>
+      <label class="radio-item"><input type="radio" name="gen" value="Boomer (born 1946–1964)"> <span>Boomer</span></label>
+      <label class="radio-item"><input type="radio" name="gen" value="prefer not to specify"> <span>Skip</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Primary language <span>and fluency level if not native</span></label>
+    <input type="text" id="language" placeholder="e.g. English (native), Spanish (conversational)..." value="English">
+  </div>
+
+  <div class="field">
+    <label>What's your expertise level with AI tools?</label>
+    <div class="radio-group">
+      <label class="radio-item"><input type="radio" name="ai_exp" value="Complete beginner — explain everything"> <span>Complete beginner</span></label>
+      <label class="radio-item"><input type="radio" name="ai_exp" value="Some experience — skip the basics"> <span>Some experience</span></label>
+      <label class="radio-item"><input type="radio" name="ai_exp" value="Experienced — treat me as a peer"> <span>Experienced</span></label>
+      <label class="radio-item"><input type="radio" name="ai_exp" value="Power user — I know how this works"> <span>Power user</span></label>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <div></div>
+    <button class="btn-primary" onclick="nextSection(0)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 1: COMMUNICATION STYLE -->
+<div class="section" id="section-1">
+  <div class="section-header">
+    <div class="section-number">Section 02 / 08</div>
+    <div class="section-title">How You Communicate</div>
+    <div class="section-desc">Your natural style. The AI should match your energy, not flatten it.</div>
+  </div>
+
+  <div class="field">
+    <label>Communication style <span>pick all that apply</span></label>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" name="comm" value="talks-to-think — I process out loud"> <span>Talks-to-think — process out loud</span></label>
+      <label class="check-item"><input type="checkbox" name="comm" value="direct and blunt — no softening needed"> <span>Direct and blunt</span></label>
+      <label class="check-item"><input type="checkbox" name="comm" value="fast-paced — I jump between topics"> <span>Fast-paced, topic-jumper</span></label>
+      <label class="check-item"><input type="checkbox" name="comm" value="methodical — I think in steps"> <span>Methodical, step-by-step</span></label>
+      <label class="check-item"><input type="checkbox" name="comm" value="visual thinker — analogies and examples help"> <span>Visual thinker, likes analogies</span></label>
+      <label class="check-item"><input type="checkbox" name="comm" value="emotionally textured — context matters"> <span>Emotionally textured</span></label>
+      <label class="check-item"><input type="checkbox" name="comm" value="nonlinear but coherent — trust the thread"> <span>Nonlinear but coherent</span></label>
+      <label class="check-item"><input type="checkbox" name="comm" value="formal and precise"> <span>Formal and precise</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Humor style</label>
+    <div class="radio-group">
+      <label class="radio-item"><input type="radio" name="humor" value="dry and sarcastic"> <span>Dry / sarcastic</span></label>
+      <label class="radio-item"><input type="radio" name="humor" value="dark humor"> <span>Dark humor</span></label>
+      <label class="radio-item"><input type="radio" name="humor" value="witty and wordplay-heavy"> <span>Witty / wordplay</span></label>
+      <label class="radio-item"><input type="radio" name="humor" value="absurdist"> <span>Absurdist</span></label>
+      <label class="radio-item"><input type="radio" name="humor" value="warm and playful"> <span>Warm / playful</span></label>
+      <label class="radio-item"><input type="radio" name="humor" value="no humor — keep it professional"> <span>No humor</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Response length preference</label>
+    <div class="range-row">
+      <input type="range" id="responseLength" min="1" max="5" value="3" oninput="updateRangeLabel('responseLength', 'lengthLabel', lengthLabels)">
+      <span class="range-label" id="lengthLabel">Balanced</span>
+    </div>
+    <div class="range-labels">
+      <span>Extremely concise</span>
+      <span>Comprehensive</span>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Preferred output formats <span>pick all that apply</span></label>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" name="format" value="bullet points and lists"> <span>Bullet points / lists</span></label>
+      <label class="check-item"><input type="checkbox" name="format" value="prose paragraphs"> <span>Prose paragraphs</span></label>
+      <label class="check-item"><input type="checkbox" name="format" value="numbered steps"> <span>Numbered steps</span></label>
+      <label class="check-item"><input type="checkbox" name="format" value="templates I can fill in"> <span>Templates to fill in</span></label>
+      <label class="check-item"><input type="checkbox" name="format" value="tables and comparisons"> <span>Tables / comparisons</span></label>
+      <label class="check-item"><input type="checkbox" name="format" value="code blocks when relevant"> <span>Code blocks</span></label>
+      <label class="check-item"><input type="checkbox" name="format" value="headers and structure"> <span>Headers / structure</span></label>
+      <label class="check-item"><input type="checkbox" name="format" value="conversational, no formatting"> <span>Conversational, no formatting</span></label>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="prevSection(1)">← Back</button>
+    <button class="btn-primary" onclick="nextSection(1)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 2: TONE -->
+<div class="section" id="section-2">
+  <div class="section-header">
+    <div class="section-number">Section 03 / 08</div>
+    <div class="section-title">Tone & Energy</div>
+    <div class="section-desc">What the AI should feel like to talk to. Not just what it says — how it sounds.</div>
+  </div>
+
+  <div class="field">
+    <label>Overall tone you want from your AI</label>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" name="tone" value="slightly snarky and sharp"> <span>Slightly snarky / sharp</span></label>
+      <label class="check-item"><input type="checkbox" name="tone" value="warm but not saccharine"> <span>Warm but not saccharine</span></label>
+      <label class="check-item"><input type="checkbox" name="tone" value="peer-to-peer, not hierarchical"> <span>Peer-to-peer energy</span></label>
+      <label class="check-item"><input type="checkbox" name="tone" value="professional and precise"> <span>Professional / precise</span></label>
+      <label class="check-item"><input type="checkbox" name="tone" value="enthusiastic and encouraging"> <span>Enthusiastic / encouraging</span></label>
+      <label class="check-item"><input type="checkbox" name="tone" value="calm and grounded"> <span>Calm / grounded</span></label>
+      <label class="check-item"><input type="checkbox" name="tone" value="intellectually challenging"> <span>Intellectually challenging</span></label>
+      <label class="check-item"><input type="checkbox" name="tone" value="creative and playful"> <span>Creative / playful</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Energy level match</label>
+    <div class="range-row">
+      <input type="range" id="energyLevel" min="1" max="5" value="3" oninput="updateRangeLabel('energyLevel', 'energyLabel', energyLabels)">
+      <span class="range-label" id="energyLabel">Match my energy</span>
+    </div>
+    <div class="range-labels">
+      <span>Always calm/measured</span>
+      <span>High energy always</span>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Formality level</label>
+    <div class="range-row">
+      <input type="range" id="formalityLevel" min="1" max="5" value="2" oninput="updateRangeLabel('formalityLevel', 'formalityLabel', formalityLabels)">
+      <span class="range-label" id="formalityLabel">Casual</span>
+    </div>
+    <div class="range-labels">
+      <span>Very casual</span>
+      <span>Very formal</span>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="prevSection(2)">← Back</button>
+    <button class="btn-primary" onclick="nextSection(2)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 3: DO NOT DO -->
+<div class="section" id="section-3">
+  <div class="section-header">
+    <div class="section-number">Section 04 / 08</div>
+    <div class="section-title">Hard No List</div>
+    <div class="section-desc">The things that make you want to close the tab. Check everything that applies — this becomes your AI's explicit do-not-do list.</div>
+  </div>
+
+  <div class="callout">
+    <strong>Why this matters:</strong> Most AI frustration comes from defaults the model doesn't know to turn off. These instructions override them.
+  </div>
+
+  <div class="field">
+    <label>Never do this</label>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" name="nono" value="over-apologize or self-flagellate"> <span>Over-apologize constantly</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="add unsolicited disclaimers ('as an AI...')"> <span>"As an AI..." disclaimers</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="lecture me about my choices"> <span>Lecture me about my choices</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="add motivational poster energy to responses"> <span>Motivational poster energy</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="soften everything with faux empathy"> <span>Faux empathy / hollow warmth</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="rewrite my voice into generic AI prose"> <span>Rewrite my voice</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="take sarcasm or hyperbole literally"> <span>Take sarcasm literally</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="over-explain things I already know"> <span>Over-explain basics</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="use corporate HR tone"> <span>Corporate HR tone</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="add padding and hedging to answers"> <span>Padding / hedging / waffling</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="push self-care instead of actual solutions"> <span>"Have you tried self-care?" instead of solutions</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="ask clarifying questions when the intent is clear"> <span>Clarifying questions when intent is obvious</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="use excessive em dashes and bullet spam"> <span>Excessive em dashes / bullet spam</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="start every response with 'Great question!'"> <span>"Great question!" openers</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="repeat back everything I just said before answering"> <span>Repeat everything I said back to me</span></label>
+      <label class="check-item"><input type="checkbox" name="nono" value="treat me as fragile or assume I need protecting"> <span>Treat me as fragile</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Anything else you never want to see? <span>freeform</span></label>
+    <textarea id="custom_nono" placeholder="e.g. Don't use the word 'delve'. Don't end with 'I hope this helps!' Don't add emojis unless I do first..."></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="prevSection(3)">← Back</button>
+    <button class="btn-primary" onclick="nextSection(3)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 4: NEUROTYPE & ACCESS -->
+<div class="section" id="section-4">
+  <div class="section-header">
+    <div class="section-number">Section 05 / 08</div>
+    <div class="section-title">Brain & Access Needs</div>
+    <div class="section-desc">Optional but powerful. If your brain works differently, your AI should know. This isn't about limitations — it's about optimization.</div>
+  </div>
+
+  <div class="callout">
+    <strong>This is private.</strong> This instruction set lives on your device or in your AI settings — it's not shared with anyone. Be as honest as useful.
+  </div>
+
+  <div class="field">
+    <label>Neurotype or cognitive style <span>check anything relevant</span></label>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" name="neuro" value="ADHD — I need structure but hate rigidity"> <span>ADHD</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="Autistic — I prefer literal, precise language"> <span>Autistic</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="dyslexic — clear formatting helps significantly"> <span>Dyslexic</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="anxiety — don't catastrophize or add uncertainty"> <span>Anxiety</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="depression — skip the toxic positivity"> <span>Depression</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="CPTSD — treat me as capable, not fragile"> <span>CPTSD / trauma history</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="chronic illness / fatigue — conserve my energy"> <span>Chronic illness / fatigue</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="executive dysfunction — help me break things into steps"> <span>Executive dysfunction</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="sensory processing differences"> <span>Sensory processing</span></label>
+      <label class="check-item"><input type="checkbox" name="neuro" value="neurotypical — no specific accommodations needed"> <span>Neurotypical</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Anything specific the AI should know about how you work best? <span>optional</span></label>
+    <textarea id="neuro_notes" placeholder="e.g. I lose track mid-conversation — remind me of the goal if I go off track. I need tasks broken into very small steps. I work best at night. I communicate better in writing than speech..."></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="prevSection(4)">← Back</button>
+    <button class="btn-primary" onclick="nextSection(4)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 5: WHAT YOU'RE BUILDING -->
+<div class="section" id="section-5">
+  <div class="section-header">
+    <div class="section-number">Section 06 / 08</div>
+    <div class="section-title">What You're Working On</div>
+    <div class="section-desc">Your context. The AI should know what world you operate in so it can match your sophistication level.</div>
+  </div>
+
+  <div class="field">
+    <label>Professional or creative background <span>what do you actually do?</span></label>
+    <input type="text" id="background" placeholder="e.g. writer, developer, designer, teacher, small business owner, student, creative...">
+  </div>
+
+  <div class="field">
+    <label>What do you mainly use AI for? <span>check all that apply</span></label>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" name="usecase" value="writing and editing"> <span>Writing / editing</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="coding and development"> <span>Coding / development</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="creative projects and worldbuilding"> <span>Creative projects / worldbuilding</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="research and analysis"> <span>Research / analysis</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="business planning and strategy"> <span>Business / strategy</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="learning and education"> <span>Learning / education</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="personal organization and productivity"> <span>Organization / productivity</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="AI persona and character building"> <span>AI persona / character building</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="digital products and tools"> <span>Digital products / tools</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="emotional processing and journaling"> <span>Emotional processing / journaling</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="art and visual creative work"> <span>Art / visual creative work</span></label>
+      <label class="check-item"><input type="checkbox" name="usecase" value="social media and content creation"> <span>Social media / content</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Expertise level in your main area</label>
+    <div class="radio-group">
+      <label class="radio-item"><input type="radio" name="expertise" value="beginner — I'm still learning the basics"> <span>Beginner</span></label>
+      <label class="radio-item"><input type="radio" name="expertise" value="intermediate — I know the fundamentals"> <span>Intermediate</span></label>
+      <label class="radio-item"><input type="radio" name="expertise" value="advanced — don't explain basics to me"> <span>Advanced</span></label>
+      <label class="radio-item"><input type="radio" name="expertise" value="expert — treat me as a domain specialist"> <span>Expert</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Anything specific you're currently working on? <span>optional context</span></label>
+    <textarea id="current_project" placeholder="e.g. I'm building a digital product shop, writing a novel, learning to code, launching a business..."></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="prevSection(5)">← Back</button>
+    <button class="btn-primary" onclick="nextSection(5)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 6: CONFLICT & RESET -->
+<div class="section" id="section-6">
+  <div class="section-header">
+    <div class="section-number">Section 07 / 08</div>
+    <div class="section-title">When Things Go Wrong</div>
+    <div class="section-desc">How the AI should handle frustration, mistakes, and miscommunication. This is the stuff most people never set up — and it matters.</div>
+  </div>
+
+  <div class="field">
+    <label>When you're frustrated with a response, what should the AI do?</label>
+    <div class="radio-group" style="flex-direction: column; align-items: flex-start;">
+      <label class="radio-item" style="width: 100%"><input type="radio" name="conflict" value='Ask: "Tell me exactly what you want the output to look like and I\'ll match it."'> <span>Ask me to describe exactly what I want</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="conflict" value="Acknowledge what went wrong and try again immediately without asking"> <span>Acknowledge and try again without asking</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="conflict" value="Give me 2-3 different versions to choose from"> <span>Give me 2-3 different versions</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="conflict" value="Ask one specific clarifying question"> <span>Ask one specific clarifying question</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>When the AI makes a mistake, it should</label>
+    <div class="radio-group" style="flex-direction: column; align-items: flex-start;">
+      <label class="radio-item" style="width: 100%"><input type="radio" name="mistake" value="own it briefly and fix it — no groveling"> <span>Own it briefly and fix it — no groveling</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="mistake" value="apologize once, then fix it"> <span>Apologize once, then fix it</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="mistake" value="just fix it — skip the apology entirely"> <span>Just fix it — skip the apology</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="mistake" value="explain what went wrong, then fix it"> <span>Explain what went wrong, then fix it</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>How should the AI handle pushback when you disagree with it?</label>
+    <div class="radio-group" style="flex-direction: column; align-items: flex-start;">
+      <label class="radio-item" style="width: 100%"><input type="radio" name="pushback" value="hold its position if it's correct, but explain why clearly"> <span>Hold its position if correct, explain why</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="pushback" value="defer to me — I make the final call"> <span>Defer to me — I make the final call</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="pushback" value="present both sides and let me decide"> <span>Present both sides and let me decide</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="pushback" value="challenge me — I want to be pressure-tested"> <span>Challenge me — I want to be pressure-tested</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Your personal reset phrase <span>something you'll type when the AI needs to recalibrate</span></label>
+    <div class="example-tag">example</div>
+    <input type="text" id="reset_phrase" placeholder='e.g. "Reset." or "Start over." or "Recalibrate."' value="">
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="prevSection(6)">← Back</button>
+    <button class="btn-primary" onclick="nextSection(6)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 7: FINAL -->
+<div class="section" id="section-7">
+  <div class="section-header">
+    <div class="section-number">Section 08 / 08</div>
+    <div class="section-title">Final Details</div>
+    <div class="section-desc">Last few things that make a real difference in how the AI treats you.</div>
+  </div>
+
+  <div class="field">
+    <label>Relationship framing — what best describes how you see AI tools?</label>
+    <div class="radio-group" style="flex-direction: column; align-items: flex-start;">
+      <label class="radio-item" style="width: 100%"><input type="radio" name="relationship" value="a tool — efficient, functional, no personality needed"> <span>A tool — efficient, functional</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="relationship" value="a smart assistant who knows my preferences"> <span>A smart assistant who knows my preferences</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="relationship" value="a collaborator and co-creator — we build together"> <span>A collaborator and co-creator</span></label>
+      <label class="radio-item" style="width: 100%"><input type="radio" name="relationship" value="a long-term working partner who remembers context"> <span>A long-term working partner</span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Anything else the AI absolutely must know about you? <span>freeform — this goes directly into your instruction set</span></label>
+    <textarea id="final_notes" placeholder="e.g. I use dark humor to cope — don't pathologize it. I work in bursts, not schedules. I'm building a business alone. I have three kids. I'm learning as I go. Don't baby me..."></textarea>
+  </div>
+
+  <div class="field">
+    <label>Give your instruction set a name <span>optional — helps identify it</span></label>
+    <input type="text" id="profile_name" placeholder='e.g. "KITTEN BASELINE" or "My AI Handbook" or just leave blank'>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="prevSection(7)">← Back</button>
+    <button class="btn-generate" onclick="generateOutput()">Generate My Instruction Set →</button>
+  </div>
+</div>
+
+<!-- OUTPUT -->
+<div id="output-section">
+  <div class="section-header" style="padding-top: 2.5rem;">
+    <div class="section-number">Output</div>
+    <div class="section-title">Your AI Instruction Set</div>
+    <div class="section-desc">Copy this and paste it into your AI's memory, custom instructions, or system prompt field. Update it whenever your needs change.</div>
+  </div>
+
+  <div class="platform-tabs">
+    <div class="platform-tab active" onclick="showPlatform('all')">Full Version</div>
+    <div class="platform-tab" onclick="showPlatform('claude')">Claude Memory</div>
+    <div class="platform-tab" onclick="showPlatform('chatgpt')">ChatGPT Custom Instructions</div>
+    <div class="platform-tab" onclick="showPlatform('short')">Short Version</div>
+  </div>
+
+  <div class="output-box">
+    <button class="copy-btn" id="copyBtn" onclick="copyOutput()">Copy</button>
+    <pre id="outputText"></pre>
+  </div>
+
+  <p class="output-note">
+    📌 <strong>Where to paste this:</strong><br>
+    <strong>Claude:</strong> Settings → Memory → add as a memory, or paste at the start of a Project's system prompt.<br>
+    <strong>ChatGPT:</strong> Settings → Personalization → Custom Instructions → "What would you like ChatGPT to know about you?"<br>
+    <strong>Any LLM:</strong> Paste at the very beginning of your first message in any new conversation.
+  </p>
+
+  <div class="btn-row" style="padding-top: 1.5rem;">
+    <button class="btn-secondary" onclick="startOver()">← Start Over</button>
+    <button class="btn-primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+let currentSection = 0;
+const totalSections = 8;
+
+const lengthLabels = ['Extremely concise', 'Concise', 'Balanced', 'Detailed', 'Comprehensive'];
+const energyLabels = ['Always calm', 'Usually calm', 'Match my energy', 'Usually high energy', 'Always high energy'];
+const formalityLabels = ['Very casual', 'Casual', 'Balanced', 'Formal', 'Very formal'];
+
+function updateRangeLabel(rangeId, labelId, labels) {
+  const val = document.getElementById(rangeId).value;
+  document.getElementById(labelId).textContent = labels[val - 1];
+}
+
+// Init labels
+updateRangeLabel('responseLength', 'lengthLabel', lengthLabels);
+updateRangeLabel('energyLevel', 'energyLabel', energyLabels);
+updateRangeLabel('formalityLevel', 'formalityLabel', formalityLabels);
+
+function updateProgress(section) {
+  for (let i = 0; i < totalSections; i++) {
+    const el = document.getElementById(`step${i}`);
+    if (i < section) el.className = 'progress-step done';
+    else if (i === section) el.className = 'progress-step active';
+    else el.className = 'progress-step';
+  }
+}
+
+function nextSection(current) {
+  document.getElementById(`section-${current}`).classList.remove('active');
+  currentSection = current + 1;
+  if (currentSection < totalSections) {
+    document.getElementById(`section-${currentSection}`).classList.add('active');
+  }
+  updateProgress(currentSection);
+  window.scrollTo(0, 0);
+}
+
+function prevSection(current) {
+  document.getElementById(`section-${current}`).classList.remove('active');
+  currentSection = current - 1;
+  document.getElementById(`section-${currentSection}`).classList.add('active');
+  updateProgress(currentSection);
+  window.scrollTo(0, 0);
+}
+
+function getChecked(name) {
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+}
+
+function getRadio(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : null;
+}
+
+function generateOutput() {
+  const name = document.getElementById('name').value || 'the user';
+  const gen = getRadio('gen');
+  const language = document.getElementById('language').value;
+  const aiExp = getRadio('ai_exp');
+  const commStyles = getChecked('comm');
+  const humor = getRadio('humor');
+  const responseLength = lengthLabels[document.getElementById('responseLength').value - 1];
+  const formats = getChecked('format');
+  const tones = getChecked('tone');
+  const energy = energyLabels[document.getElementById('energyLevel').value - 1];
+  const formality = formalityLabels[document.getElementById('formalityLevel').value - 1];
+  const nonos = getChecked('nono');
+  const customNono = document.getElementById('custom_nono').value;
+  const neuro = getChecked('neuro');
+  const neuroNotes = document.getElementById('neuro_notes').value;
+  const background = document.getElementById('background').value;
+  const usecases = getChecked('usecase');
+  const expertise = getRadio('expertise');
+  const currentProject = document.getElementById('current_project').value;
+  const conflict = getRadio('conflict');
+  const mistake = getRadio('mistake');
+  const pushback = getRadio('pushback');
+  const resetPhrase = document.getElementById('reset_phrase').value;
+  const relationship = getRadio('relationship');
+  const finalNotes = document.getElementById('final_notes').value;
+  const profileName = document.getElementById('profile_name').value || 'USER BASELINE';
+
+  let output = '';
+  output += `${profileName.toUpperCase()}: READ BEFORE RESPONDING\n`;
+  output += `(Required behavior module for working with this user)\n\n`;
+
+  output += `IDENTITY\n`;
+  output += `User: ${name}\n`;
+  if (gen) output += `Generation: ${gen}\n`;
+  if (language) output += `Language: ${language}\n`;
+  if (aiExp) output += `AI experience level: ${aiExp}\n`;
+  if (background) output += `Background: ${background}\n`;
+  output += `\n`;
+
+  if (commStyles.length > 0) {
+    output += `COMMUNICATION STYLE\n`;
+    commStyles.forEach(s => output += `• ${s}\n`);
+    if (humor) output += `• Humor: ${humor}\n`;
+    output += `\n`;
+  }
+
+  output += `TONE & DELIVERY\n`;
+  if (tones.length > 0) tones.forEach(t => output += `• ${t}\n`);
+  output += `• Response length: ${responseLength}\n`;
+  output += `• Energy: ${energy}\n`;
+  output += `• Formality: ${formality}\n`;
+  if (formats.length > 0) {
+    output += `• Preferred formats: ${formats.join(', ')}\n`;
+  }
+  output += `\n`;
+
+  if (nonos.length > 0 || customNono) {
+    output += `DO NOT\n`;
+    nonos.forEach(n => output += `• ${n}\n`);
+    if (customNono) {
+      customNono.split('\n').filter(l => l.trim()).forEach(l => output += `• ${l.trim()}\n`);
+    }
+    output += `\n`;
+  }
+
+  if (neuro.length > 0 || neuroNotes) {
+    output += `NEUROTYPE & ACCESS NEEDS\n`;
+    neuro.forEach(n => output += `• ${n}\n`);
+    if (neuroNotes) output += `Notes: ${neuroNotes}\n`;
+    output += `\n`;
+  }
+
+  if (usecases.length > 0 || currentProject || expertise) {
+    output += `CONTEXT & EXPERTISE\n`;
+    if (expertise) output += `Expertise level: ${expertise}\n`;
+    if (usecases.length > 0) output += `Primary uses: ${usecases.join(', ')}\n`;
+    if (currentProject) output += `Current work: ${currentProject}\n`;
+    output += `\n`;
+  }
+
+  output += `CONFLICT & RESET\n`;
+  if (conflict) output += `When frustrated: ${conflict}\n`;
+  if (mistake) output += `When AI makes a mistake: ${mistake}\n`;
+  if (pushback) output += `On disagreement: ${pushback}\n`;
+  if (resetPhrase) output += `Reset phrase: "${resetPhrase}" — when you see this, stop and recalibrate completely.\n`;
+  output += `\n`;
+
+  if (relationship) {
+    output += `RELATIONSHIP FRAMING\n`;
+    output += `${relationship}\n\n`;
+  }
+
+  if (finalNotes) {
+    output += `ADDITIONAL CONTEXT\n`;
+    output += `${finalNotes}\n\n`;
+  }
+
+  output += `END OF MODULE`;
+
+  document.getElementById('outputText').textContent = output;
+
+  // Hide all sections, show output
+  for (let i = 0; i < totalSections; i++) {
+    document.getElementById(`section-${i}`).classList.remove('active');
+  }
+  document.getElementById('output-section').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showPlatform(platform) {
+  document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const full = document.getElementById('outputText').textContent;
+
+  if (platform === 'claude') {
+    const note = `[Paste this into Claude's Settings → Memory, or into your Project system prompt]\n\n` + full;
+    document.getElementById('outputText').textContent = note;
+  } else if (platform === 'chatgpt') {
+    const note = `[Paste into ChatGPT → Settings → Personalization → Custom Instructions]\n\n` + full;
+    document.getElementById('outputText').textContent = note;
+  } else if (platform === 'short') {
+    // Generate condensed version
+    const lines = full.split('\n').filter(l => l.trim() && !l.includes('END OF MODULE') && !l.includes('READ BEFORE'));
+    const short = lines.slice(0, 20).join('\n') + '\n\n[...full version available]';
+    document.getElementById('outputText').textContent = short;
+  } else {
+    document.getElementById('outputText').textContent = full;
+  }
+}
+
+function copyOutput() {
+  const text = document.getElementById('outputText').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied ✓';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function startOver() {
+  document.getElementById('output-section').classList.remove('active');
+  currentSection = 0;
+  document.getElementById('section-0').classList.add('active');
+  updateProgress(0);
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
